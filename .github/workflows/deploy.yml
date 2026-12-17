@@ -41,7 +41,7 @@ jobs:
           if [ -f public/CNAME ] || [ "$REPO_NAME" = "$OWNER_NAME.github.io" ]; then
             export VITE_BASE="/"
           else
-            export VITE_BASE="/$REPO_NAME/"
+            export VITE_BASE="/"
           fi
           export VITE_RAZORPAY_KEY_ID="$RAZORPAY_KEY"
           echo "Building with VITE_BASE=$VITE_BASE"
