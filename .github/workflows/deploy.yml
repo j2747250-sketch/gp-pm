@@ -36,7 +36,9 @@ jobs:
           OWNER_NAME: ${{ github.repository_owner }}
           RAZORPAY_KEY: ${{ secrets.VITE_RAZORPAY_KEY_ID }}
         run: |
-          if [ "$REPO_NAME" = "$OWNER_NAME.github.io" ]; then
+          # A custom domain serves the site from the root. If public/CNAME exists,
+          # build with "/" so assets and deep links work on the custom domain.
+          if [ -f public/CNAME ] || [ "$REPO_NAME" = "$OWNER_NAME.github.io" ]; then
             export VITE_BASE="/"
           else
             export VITE_BASE="/$REPO_NAME/"
